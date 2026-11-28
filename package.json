@@ -1,0 +1,63 @@
+{
+  "name": "yanstudy",
+  "version": "0.1.0",
+  "private": true,
+  "description": "研伴 · 轻量考研学习助手",
+  "type": "module",
+  "main": "electron/main.mjs",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "vite build",
+    "start": "npm run build && electron .",
+    "test": "node --test tests/*.test.mjs",
+    "test:e2e": "npm run build && node scripts/e2e.mjs",
+    "package": "npm run build && electron-builder --win portable --x64",
+    "format": "prettier --write src core electron scripts tests *.mjs *.json *.html README.md docs/*.md",
+    "format:check": "prettier --check src core electron scripts tests *.mjs *.json *.html README.md docs/*.md"
+  },
+  "dependencies": {
+    "d3-force": "^3.0.1",
+    "katex": "^0.19.0",
+    "pdfjs-dist": "^6.4.299",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-markdown": "^10.1.0",
+    "rehype-katex": "^7.0.1",
+    "remark-gfm": "^4.0.1",
+    "remark-math": "^6.0.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.0",
+    "electron": "^44.11.6",
+    "electron-builder": "^26.0.12",
+    "prettier": "^3.9.10",
+    "vite": "^7.2.0"
+  },
+  "overrides": {
+    "katex": "$katex",
+    "minimatch@>=7.0.0 <11.0.1": "^11.0.1"
+  },
+  "build": {
+    "appId": "cn.yanstudy.desktop",
+    "productName": "研伴",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**",
+      "electron/**",
+      "core/**",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "node_modules/@napi-rs/**"
+    ],
+    "win": {
+      "target": "portable",
+      "signAndEditExecutable": false
+    }
+  }
+}

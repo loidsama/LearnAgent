@@ -1,0 +1,56 @@
+# Dependencies and build output
+node_modules/
+/dist/
+/release/
+/release.zip
+builder-debug.yml
+/.vite/
+/.npm/
+/.cache/
+
+# Test reports and temporary files
+/test-results/
+/playwright-report/
+/playwright/.cache/
+/coverage/
+/.tmp/
+*.log
+
+# Local credentials
+.env*
+!.env.example
+!.env.*.example
+.npmrc
+.netrc
+_netrc
+.git-credentials
+.aws/
+.ssh/
+*.pem
+*.key
+*.pfx
+*.p12
+
+# Application data and database backups
+.local/
+*.sqlite
+*.sqlite-*
+*.sqlite.bak
+*.sqlite3
+*.sqlite3-*
+*.sqlite3.bak
+*.db
+*.db-*
+*.db.bak
+*.before-study-*.bak
+
+# Local tools and notes
+.freebuff/
+.workbuddy/
+/docs/可优化部分.md
+/docs/悬浮球与托盘改造方案.md
+
+# Desktop metadata
+.DS_Store
+Desktop.ini
+Thumbs.db
